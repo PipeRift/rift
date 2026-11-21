@@ -542,11 +542,18 @@ namespace rift::editor
 	void FileExplorerPanel::CreateType(
 	    ast::Tree& ast, StringView title, p::Tag typeId, p::StringView folderPath)
 	{
-		const p::String path = p::SaveFileDialog(title, folderPath,
+		p::String path = p::SaveFileDialog(title, folderPath,
 		    {
 		        {"Rift Type", p::Format("*.{}", Paths::typeExtension)}
         },
 		    true);
+
+		// Save dialogs return the selected path verbatim. Add our extension only when
+		// the user didn't provide one, so explicit extensions are preserved.
+		if (!path.empty() && !p::HasExtension(path))
+		{
+			p::ReplaceExtension(path, Paths::typeExtension);
+		}
 
 		ast::Id id = ast::CreateType(ast, typeId, Tag::None(), path);
 
