@@ -127,10 +127,10 @@ namespace rift::ast
 
 	void Namespace::Read(p::Reader& ct)
 	{
-		p::u32 size = 0;
+		p::i32 size = 0;
 		ct.BeginArray(size);
-		size = p::Min(size, p::u32(Namespace::scopeCount));
-		for (p::u32 i = 0; i < size; ++i)
+		size = p::Min(size, p::i32(Namespace::scopeCount));
+		for (p::i32 i = 0; i < size; ++i)
 		{
 			ct.Next(scopes[i]);
 		}
