@@ -11,3 +11,6 @@ compile_commands.json
 Tools/remedybg.exe
 *.rdbg
 .worktrees
+
+# Compiled runtime modules
+/Libs/Runtimes/*/Bin/
